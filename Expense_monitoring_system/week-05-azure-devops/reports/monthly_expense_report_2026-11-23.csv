@@ -1,0 +1,6 @@
+user_id,username,month,total_monthly_spend,monthly_threshold,savings,budget_utilization_pct,top_spending_category,alert_status
+1,jersil,2026-01,274.7,260.0,-14.7,105.7,Groceries,SAVINGS ALERT: Threshold Exceeded
+2,alex,2026-01,1245.0,1250.0,5.0,99.6,Rent,OK: Within Budget
+1,jersil,2026-02,250.75,260.0,9.25,96.4,Groceries,OK: Within Budget
+2,alex,2026-02,1292.3,1250.0,-42.3,103.4,Rent,SAVINGS ALERT: Threshold Exceeded
+1,jersil,2026-03,55.4,260.0,204.6,21.3,Healthcare,OK: Within Budget

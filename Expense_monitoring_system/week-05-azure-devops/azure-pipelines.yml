@@ -1,0 +1,58 @@
+# Runs on every push to main and on a scheduled weekly/monthly timer
+trigger:
+  branches:
+    include:
+      - main
+
+schedules:
+  - cron: "0 6 * * 1"          # Runs every Monday at 06:00 UTC
+    displayName: Weekly Expense & Savings Alert Check
+    branches:
+      include:
+        - main
+    always: true               # Run even if no new code was pushed
+
+  - cron: "0 0 1 * *"          # Runs on the 1st of every month at 00:00 UTC
+    displayName: Monthly Expense Summary Report
+    branches:
+      include:
+        - main
+    always: true
+
+pool:
+  vmImage: 'ubuntu-latest'     # Microsoft-hosted temporary Linux agent
+
+variables:
+  PYTHON_VERSION: '3.11'
+  REPORT_DIR: 'Expense_monitoring_system/week-05-azure-devops/reports'
+
+steps:
+  # 1. Configure Python runtime
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '$(PYTHON_VERSION)'
+    displayName: 'Set up Python $(PYTHON_VERSION)'
+
+  # 2. Install required libraries
+  - script: |
+      python -m pip install --upgrade pip
+      pip install pandas numpy
+    displayName: 'Install Python dependencies'
+
+  # 3. Validate Week 2 cleaning script
+  - script: |
+      python Expense_monitoring_system/week_02_python/expense_breakdown.py
+    displayName: 'Run Week 2 data cleaning & category breakdown'
+
+  # 4. Run Week 5 automated monthly analysis & savings alert script
+  - script: |
+      python Expense_monitoring_system/week-05-azure-devops/automated_expense_analysis.py
+    displayName: 'Generate monthly summary CSV and check savings thresholds'
+
+  # 5. Publish the reports folder (CSV + Log) as a persistent artifact
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Monthly Expense Report & Log Artifact'
+    inputs:
+      PathtoPublish: '$(REPORT_DIR)'
+      ArtifactName: 'MonthlyExpenseAnalysisReport'
+      publishLocation: 'Container'

@@ -1,0 +1,12 @@
+2026-11-23 10:06:42,110 | INFO | Starting Automated Monthly Expense Analysis Pipeline...
+2026-11-23 10:06:42,111 | INFO | Loading input dataset: c:\Users\jersi\OneDrive\Desktop\data_eng_training\Expense_monitoring_system\data\expenses.csv
+2026-11-23 10:06:42,215 | INFO | Total expense transactions loaded: 10
+2026-11-23 10:06:42,244 | WARNING | [SAVINGS ALERT] Month: 2026-01 | User: jersil (ID: 1) | Spent: $274.70 vs Threshold: $260.00 (105.7% used) | Top Category: Groceries
+2026-11-23 10:06:42,246 | INFO | [OK] Month: 2026-01 | User: alex (ID: 2) | Spent: $1,245.00 vs Threshold: $1,250.00 (99.6% used)
+2026-11-23 10:06:42,248 | INFO | [OK] Month: 2026-02 | User: jersil (ID: 1) | Spent: $250.75 vs Threshold: $260.00 (96.4% used)
+2026-11-23 10:06:42,251 | WARNING | [SAVINGS ALERT] Month: 2026-02 | User: alex (ID: 2) | Spent: $1,292.30 vs Threshold: $1,250.00 (103.4% used) | Top Category: Rent
+2026-11-23 10:06:42,252 | INFO | [OK] Month: 2026-03 | User: jersil (ID: 1) | Spent: $55.40 vs Threshold: $260.00 (21.3% used)
+2026-11-23 10:06:42,263 | INFO | Summary records evaluated: 5
+2026-11-23 10:06:42,264 | INFO | Flagged monthly records: 2 across 2 unique user(s)
+2026-11-23 10:06:42,264 | INFO | Report saved successfully: monthly_expense_report_2026-11-23.csv
+2026-11-23 10:06:42,264 | INFO | Pipeline execution completed.
