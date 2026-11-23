@@ -1,0 +1,39 @@
+# Runs every Monday at 06:00 UTC and on every push to main
+trigger:
+  branches:
+    include:
+      - main
+
+schedules:
+  - cron: "0 6 * * 1"          # minute hour day-of-month month day-of-week
+    displayName: Weekly smart home energy report
+    branches:
+      include:
+        - main
+    always: true               # run even if there are no new commits
+
+pool:
+  vmImage: ubuntu-latest       # Microsoft-hosted agent
+
+steps:
+  # 1. Select Python version
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.11'
+
+  # 2. Install required libraries
+  - script: |
+      python -m pip install --upgrade pip
+      pip install pandas numpy
+    displayName: Install dependencies
+
+  # 3. Run the weekly cleaning, summary, and threshold alert script
+  - script: python week-05-azure-devops/weekly_energy_alert.py
+    displayName: Generate weekly energy report and check alerts
+
+  # 4. Publish the report and log folder as a downloadable pipeline artifact
+  - task: PublishBuildArtifacts@1
+    displayName: Publish weekly energy report
+    inputs:
+      PathtoPublish: week-05-azure-devops/reports
+      ArtifactName: weekly-energy-report
